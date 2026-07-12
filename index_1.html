@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daisy's Florist | Flower Delivery in Palmers Green, N13</title>
+<meta name="description" content="Independent florist in Palmers Green offering fresh hand-tied bouquets, wedding flowers and local delivery across N13. Order online or visit us on Green Lanes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* BLUSH-LED PALETTE */
+    --paper:#FBF1EE;        /* palest blush ivory, page base */
+    --blush:#F4D9D4;        /* the primary blush pink */
+    --blush-mid:#EDBFB8;
+    --petal:#E7A69E;        /* saturated blush accent */
+    --rose:#D98C82;         /* deeper rose for text accents */
+    --clay:#B0685C;         /* grounding warm tone */
+    --clay-deep:#7A4238;    /* darkest, for depth blocks */
+    --ink:#3E2A26;
+    --sage:#8A9478;         /* single restrained leaf note */
+    --paper-card:#FFFBFA;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Outfit',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.45;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E")}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.015em}
+  ::selection{background:var(--blush-mid);color:var(--clay-deep)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px;position:relative;z-index:2}
+  .eyebrow{font-family:var(--sans);font-weight:500;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--rose)}
+
+  /* reusable CSS flower motif */
+  .flower{position:absolute;width:var(--fs,120px);height:var(--fs,120px);pointer-events:none}
+  .flower .petal-el{position:absolute;top:50%;left:50%;width:44%;height:44%;background:var(--fc,var(--petal));border-radius:50% 50% 50% 0;transform-origin:0 0;opacity:var(--fo,.9)}
+  .flower .core{position:absolute;top:50%;left:50%;width:24%;height:24%;background:var(--fcore,#F6E7C9);border-radius:50%;transform:translate(-50%,-50%);z-index:2}
+  .flower .p1{transform:rotate(0deg)}   .flower .p2{transform:rotate(72deg)}
+  .flower .p3{transform:rotate(144deg)} .flower .p4{transform:rotate(216deg)}
+  .flower .p5{transform:rotate(288deg)}
+
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:26px 40px;transition:.45s ease}
+  header.nav.scrolled{background:rgba(251,241,238,.9);backdrop-filter:blur(14px);padding:16px 40px;box-shadow:0 1px 0 rgba(176,104,92,.12)}
+  .logo{font-family:var(--serif);font-size:1.6rem;color:var(--clay-deep);display:flex;align-items:baseline;gap:2px}
+  .logo b{font-weight:500} .logo i{font-style:italic;color:var(--rose);font-weight:300} .logo .dot{color:var(--petal)}
+  .nav-links{display:flex;gap:38px;align-items:center}
+  .nav-links a{font-size:.88rem;letter-spacing:.03em;color:var(--ink);opacity:.75;transition:.2s;position:relative}
+  .nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--petal);transition:width .3s}
+  .nav-links a:not(.nav-cta):hover{opacity:1}.nav-links a:not(.nav-cta):hover::after{width:100%}
+  .nav-cta{border:1px solid var(--petal);color:var(--clay)!important;opacity:1!important;padding:10px 22px;border-radius:2px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;transition:.28s}
+  .nav-cta:hover{background:var(--petal);color:#fff!important}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:70}
+  .burger span{width:24px;height:1.5px;background:var(--clay-deep);transition:.3s}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:140px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;width:100%;align-items:center}
+  .hero-copy{position:relative;z-index:3}
+  .hero .kicker{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .hero .kicker .rule{width:52px;height:1px;background:var(--petal);opacity:.7}
+  .hero h1{font-size:clamp(3.2rem,7.5vw,6.2rem);color:var(--clay-deep);font-weight:300}
+  .hero h1 .l2{display:block;font-style:italic;font-weight:400;color:var(--petal);margin-left:.6em}
+  .hero .lede{font-size:1.16rem;max-width:34ch;opacity:.82;margin:30px 0 38px;line-height:1.85}
+  .hero-btns{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .btn{font-family:var(--sans);font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;padding:16px 32px;cursor:pointer;transition:.3s ease;display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:2px}
+  .btn-primary{background:var(--clay);color:#fff}
+  .btn-primary:hover{background:var(--clay-deep);transform:translateY(-2px)}
+  .btn-text{color:var(--clay);border-bottom:1px solid transparent;padding:16px 4px;border-radius:0}
+  .btn-text:hover{border-bottom-color:var(--petal)}
+  .btn-text .arw{transition:transform .25s} .btn-text:hover .arw{transform:translateX(5px)}
+
+  /* hero art built in CSS, no external images */
+  .hero-art{position:relative;height:600px}
+  .img-slot{position:absolute;overflow:hidden;background:linear-gradient(150deg,var(--blush),var(--blush-mid) 55%,var(--petal))}
+  .img-slot::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),transparent 42%),radial-gradient(circle at 72% 74%,rgba(122,66,56,.18),transparent 46%)}
+  .img-slot .label{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:5;font-family:var(--sans);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(122,66,56,.55)}
+  .hero-ph.main{width:78%;height:100%;top:0;right:-14%;border-radius:220px 220px 6px 6px;box-shadow:0 40px 80px -40px rgba(122,66,56,.5);background-image:url("images/hero-bouquet.jpg"),linear-gradient(150deg,var(--blush),var(--blush-mid) 55%,var(--petal));background-size:cover;background-position:center}
+  .hero-ph.inset{width:52%;height:46%;bottom:-6%;left:-6%;border-radius:6px 6px 140px 140px;box-shadow:0 30px 60px -34px rgba(122,66,56,.45);border:6px solid var(--paper);background-image:url("images/shop.jpg"),linear-gradient(150deg,var(--blush-mid),var(--clay));background-size:cover;background-position:center}
+  /* premium static seal, no spin */
+  .hero-seal{position:absolute;top:4%;left:-5%;z-index:6;width:130px;height:130px;border-radius:50%;background:var(--paper-card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 24px 46px -22px rgba(122,66,56,.5);border:1px solid var(--blush)}
+  .hero-seal .mini-flower{position:relative;width:26px;height:26px;margin-bottom:6px}
+  .hero-seal span{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--clay-deep);line-height:1.2}
+  .hero-seal small{font-family:var(--sans);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-top:4px}
+
+  .welcome{padding:96px 0 40px;text-align:center;position:relative}
+  .welcome p{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:300;line-height:1.5;max-width:22ch;margin:0 auto;color:var(--clay-deep)}
+  .welcome p em{font-style:italic;color:var(--petal)}
+  .welcome .sig{display:inline-block;margin-top:22px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--sage)}
+
+  .strip{overflow:hidden;padding:22px 0;border-top:1px solid rgba(176,104,92,.2);border-bottom:1px solid rgba(176,104,92,.2);margin-top:40px;background:var(--blush)}
+  .marquee{display:flex;white-space:nowrap;animation:scroll 34s linear infinite}
+  .marquee span{display:flex;align-items:center;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--clay-deep)}
+  .marquee span i{font-style:normal;color:var(--petal);margin:0 34px;font-size:.8rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  .offer{padding:120px 0 40px}
+  .offer-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:70px}
+  .offer-head h2{font-size:clamp(2.4rem,5vw,3.6rem);color:var(--clay-deep);max-width:14ch}
+  .offer-head p{max-width:32ch;opacity:.8;font-size:1.02rem}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:110px}
+  .row:nth-child(even) .row-img{order:2}
+  .row-img{position:relative;height:520px;border-radius:6px;box-shadow:0 34px 66px -40px rgba(122,66,56,.45);overflow:hidden}
+  .row-img .slot{position:absolute;inset:0;transition:transform 1.2s ease}
+  .row:hover .row-img .slot{transform:scale(1.05)}
+  .r1 .slot{background-image:url("images/bouquets.jpg"),linear-gradient(155deg,var(--blush),var(--petal));background-size:cover;background-position:center}
+  .r2 .slot{background-image:url("images/weddings.jpg"),linear-gradient(155deg,var(--blush-mid),var(--clay));background-size:cover;background-position:center}
+  .r3 .slot{background-image:url("images/gifts.jpg"),linear-gradient(155deg,#F5E3D8,var(--blush-mid));background-size:cover;background-position:center}
+  .row-img .slot::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),transparent 44%),radial-gradient(circle at 70% 72%,rgba(122,66,56,.16),transparent 48%)}
+  .row-img .label{position:absolute;bottom:16px;left:0;right:0;text-align:center;z-index:3;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(122,66,56,.5)}
+  .row-txt{padding:0 10px}
+  .row-num{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--petal);margin-bottom:14px;display:block}
+  .row-txt h3{font-size:clamp(1.9rem,3.6vw,2.7rem);color:var(--clay-deep);margin-bottom:16px}
+  .row-txt p{opacity:.82;max-width:40ch;margin-bottom:24px;line-height:1.85}
+  .row-txt .from{display:inline-block;font-family:var(--serif);font-style:italic;color:var(--sage);margin-bottom:20px;font-size:1.05rem}
+  .row-link{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);border-bottom:1px solid var(--blush-mid);padding-bottom:5px;transition:.25s}
+  .row-link:hover{color:var(--petal);border-color:var(--petal)}
+  .row-link .arw{transition:transform .25s;display:inline-block} .row-link:hover .arw{transform:translateX(5px)}
+
+  .promise{background:var(--clay-deep);color:var(--blush);padding:110px 0;position:relative;overflow:hidden}
+  .promise .big-flower{position:absolute;right:-70px;bottom:-90px;--fs:360px;--fc:rgba(244,217,212,.06);--fcore:rgba(244,217,212,.09);--fo:1;z-index:0}
+  .promise .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center}
+  .promise .eyebrow{color:var(--blush-mid)}
+  .promise h2{font-size:clamp(2rem,4vw,3rem);color:#fff;margin:16px 0 0;font-weight:300}
+  .promise-list{list-style:none}
+  .promise-list li{padding:26px 0;border-bottom:1px solid rgba(244,217,212,.18);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+  .promise-list li:last-child{border-bottom:none}
+  .promise-list .n{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--blush-mid);line-height:1}
+  .promise-list h3{font-family:var(--sans);font-weight:500;font-size:1.15rem;color:#fff;margin-bottom:4px}
+  .promise-list p{opacity:.8;font-size:.96rem}
+
+  .occ{padding:120px 0}
+  .occ-head{text-align:center;max-width:44ch;margin:0 auto 46px}
+  .occ-head h2{font-size:clamp(2.2rem,4.6vw,3.4rem);color:var(--clay-deep);margin-top:12px}
+  .occ-tags{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:760px;margin:0 auto}
+  .occ-tags a{border:1px solid var(--blush-mid);border-radius:2px;padding:13px 26px;font-size:.98rem;color:var(--clay);transition:.28s}
+  .occ-tags a:hover{background:var(--petal);color:#fff;border-color:var(--petal);transform:translateY(-2px)}
+
+  .wed{position:relative}
+  .wed-inner{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;background-image:url("images/wedding-hero.jpg"),linear-gradient(120deg,var(--clay-deep),var(--clay) 60%,var(--petal));background-size:cover;background-position:center}
+  .wed-inner::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 78% 30%,rgba(244,217,212,.35),transparent 42%),radial-gradient(circle at 20% 80%,rgba(122,66,56,.4),transparent 50%)}
+  .wed-flower{position:absolute;right:6%;top:50%;transform:translateY(-50%);--fs:300px;--fc:rgba(244,217,212,.4);--fcore:rgba(246,231,201,.6);--fo:1;z-index:1}
+  .wed-card{position:relative;z-index:2;color:var(--paper);max-width:560px;padding:70px 0}
+  .wed-card .eyebrow{color:var(--blush-mid)}
+  .wed-card h2{font-size:clamp(2.4rem,5vw,4rem);color:#fff;margin:18px 0 20px;font-weight:300}
+  .wed-card h2 em{font-style:italic;color:var(--blush-mid)}
+  .wed-card p{opacity:.92;max-width:44ch;margin-bottom:20px;line-height:1.9}
+  .wed-steps{display:flex;gap:30px;margin:26px 0 34px;flex-wrap:wrap}
+  .wed-steps div{flex:1;min-width:120px}
+  .wed-steps .s{font-family:var(--serif);font-style:italic;color:var(--blush-mid);font-size:1.2rem;display:block;margin-bottom:4px}
+  .wed-steps p{font-size:.9rem;opacity:.85;margin:0}
+  .btn-light{background:var(--paper-card);color:var(--clay-deep)} .btn-light:hover{background:#fff}
+
+  .visit{padding:130px 0;text-align:center;position:relative}
+  .visit .visit-flower{position:relative;width:44px;height:44px;margin:0 auto 20px;--fs:44px;--fc:var(--petal);--fcore:#F6E7C9}
+  .visit h2{font-size:clamp(2.6rem,6vw,4.6rem);color:var(--clay-deep);font-weight:300}
+  .visit h2 em{font-style:italic;color:var(--petal)}
+  .visit p{opacity:.8;margin:20px auto 12px;max-width:38ch;font-size:1.06rem}
+  .visit .addr{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--sage);margin-bottom:34px}
+  .visit-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  footer{background:var(--ink);color:var(--blush);padding:80px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(244,217,212,.16)}
+  .foot-grid .logo{color:var(--blush-mid)} .foot-grid .logo i{color:var(--petal)}
+  .foot-brand p{opacity:.72;font-size:.94rem;margin-top:16px;max-width:32ch;line-height:1.8}
+  .foot-col h4{font-family:var(--sans);font-weight:500;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blush-mid);margin-bottom:18px}
+  .foot-col a,.foot-col p{display:block;opacity:.74;font-size:.94rem;margin-bottom:10px}
+  .foot-col a{transition:.2s} .foot-col a:hover{opacity:1;color:var(--blush-mid)}
+  .foot-bottom{padding-top:26px;font-size:.8rem;opacity:.5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:0}.hero-art{height:440px;margin-top:36px}.hero-ph.main{right:-8%;width:72%}
+    .promise .wrap{grid-template-columns:1fr;gap:36px}
+    .row{grid-template-columns:1fr;gap:32px;margin-bottom:70px}.row:nth-child(even) .row-img{order:0}.row-img{height:360px}
+    .offer-head{flex-direction:column;align-items:flex-start}
+    .wed-card{max-width:100%;padding:60px 0}.wed-flower{opacity:.4;right:-10%}
+  }
+  @media(max-width:720px){
+    .nav-links{position:fixed;inset:0 0 0 auto;height:100vh;width:78%;max-width:330px;background:var(--blush);flex-direction:column;justify-content:center;gap:30px;transform:translateX(100%);transition:transform .45s ease;box-shadow:-30px 0 70px -30px rgba(122,66,56,.5)}
+    .nav-links.open{transform:none}.burger{display:flex}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 24px}header.nav,header.nav.scrolled{padding:16px 24px}
+    .hero-seal{width:104px;height:104px;left:2%}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:30px}.foot-brand{grid-column:1/-1}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.row:hover .slot{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#" class="logo"><b>Daisy's</b>&nbsp;<i>Florist</i><span class="dot">.</span></a>
+  <nav class="nav-links" id="navlinks">
+    <a href="#offerings">Flowers</a>
+    <a href="#weddings">Weddings</a>
+    <a href="#occasions">Occasions</a>
+    <a href="#visit">Visit</a>
+    <a href="#visit" class="nav-cta">Order</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="kicker"><span class="rule"></span><span class="eyebrow">A Palmers Green flower shop</span></div>
+      <h1>Grown for<span class="l2">the giving.</span></h1>
+      <p class="lede">Hand-tied bouquets and bespoke arrangements, gathered fresh each morning and made with real care, here on Green Lanes.</p>
+      <div class="hero-btns">
+        <a href="#offerings" class="btn btn-primary">Order flowers</a>
+        <a href="#weddings" class="btn btn-text">Planning a wedding? <span class="arw">→</span></a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="img-slot hero-ph main"><span class="label">your signature bouquet</span></div>
+      <div class="img-slot hero-ph inset"><span class="label">the shop</span></div>
+      <div class="hero-seal">
+        <div class="mini-flower flower" style="--fs:26px;--fc:var(--petal);--fcore:#F6E7C9">
+          <span class="petal-el p1"></span><span class="petal-el p2"></span><span class="petal-el p3"></span><span class="petal-el p4"></span><span class="petal-el p5"></span><span class="core"></span>
+        </div>
+        <span>Same-day</span><small>order by 1pm</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="welcome">
+  <div class="wrap reveal">
+    <p>We believe flowers should feel <em>personal</em> — never off a shelf, always made for the moment you're marking.</p>
+    <span class="sig">— the team at Daisy's</span>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="marquee">
+    <span>Hand-tied daily<i>✿</i>Wedding florals<i>✿</i>Local N13 delivery<i>✿</i>Seasonal blooms<i>✿</i>Sympathy tributes<i>✿</i>Plants &amp; gifts<i>✿</i></span>
+    <span>Hand-tied daily<i>✿</i>Wedding florals<i>✿</i>Local N13 delivery<i>✿</i>Seasonal blooms<i>✿</i>Sympathy tributes<i>✿</i>Plants &amp; gifts<i>✿</i></span>
+  </div>
+</div>
+
+<section class="offer" id="offerings">
+  <div class="wrap">
+    <div class="offer-head reveal">
+      <h2>What we make</h2>
+      <p>Everything is tied by hand in the shop, using whatever's freshest that week. No two are ever quite the same.</p>
+    </div>
+
+    <div class="row r1 reveal">
+      <div class="row-img"><div class="slot"><span class="label">bouquet photo</span></div></div>
+      <div class="row-txt">
+        <span class="row-num">01 — Everyday</span>
+        <h3>Hand-tied bouquets</h3>
+        <p>Seasonal stems, gathered and wrapped to order. Tell us the mood — bright and cheerful, soft and romantic, or something in between — and we'll make it yours.</p>
+        <span class="from">from £[XX]</span><br>
+        <a href="#visit" class="row-link">Order a bouquet <span class="arw">→</span></a>
+      </div>
+    </div>
+
+    <div class="row r2 reveal">
+      <div class="row-img"><div class="slot"><span class="label">wedding photo</span></div></div>
+      <div class="row-txt">
+        <span class="row-num">02 — Celebrations</span>
+        <h3>Weddings &amp; events</h3>
+        <p>From a single bridal bouquet to styling a whole venue, we design bespoke florals around your day. It starts with a chat about your vision — the rest, we handle.</p>
+        <span class="from">bespoke, by consultation</span><br>
+        <a href="#weddings" class="row-link">Plan with us <span class="arw">→</span></a>
+      </div>
+    </div>
+
+    <div class="row r3 reveal">
+      <div class="row-img"><div class="slot"><span class="label">plants &amp; gifts photo</span></div></div>
+      <div class="row-txt">
+        <span class="row-num">03 — Little things</span>
+        <h3>Plants &amp; gifts</h3>
+        <p>Leafy houseplants, hand-poured candles and the small finishing touches that turn a bouquet into something to remember. Perfect for a last-minute thank you.</p>
+        <span class="from">from £[XX]</span><br>
+        <a href="#visit" class="row-link">Browse the shop <span class="arw">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="big-flower flower">
+    <span class="petal-el p1"></span><span class="petal-el p2"></span><span class="petal-el p3"></span><span class="petal-el p4"></span><span class="petal-el p5"></span><span class="core"></span>
+  </div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Why Daisy's</span>
+      <h2>Small shop.<br>Big on care.</h2>
+    </div>
+    <ul class="promise-list reveal">
+      <li><span class="n">01</span><div><h3>Fresh, every week</h3><p>We buy in small and often, so your flowers open beautifully and last.</p></div></li>
+      <li><span class="n">02</span><div><h3>Made by hand, by us</h3><p>Every arrangement is tied in the shop — never boxed up somewhere far away.</p></div></li>
+      <li><span class="n">03</span><div><h3>Delivered close to home</h3><p>Across Palmers Green and the N13 streets we've served for years.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="occ" id="occasions">
+  <div class="wrap">
+    <div class="occ-head reveal">
+      <span class="eyebrow">For every occasion</span>
+      <h2>When flowers say it better</h2>
+    </div>
+    <div class="occ-tags reveal">
+      <a href="#visit">Birthdays</a><a href="#visit">Anniversaries</a><a href="#visit">New Baby</a><a href="#visit">Sympathy</a>
+      <a href="#visit">Thank You</a><a href="#visit">Get Well Soon</a><a href="#visit">Congratulations</a><a href="#visit">Just Because</a>
+    </div>
+  </div>
+</section>
+
+<section class="wed" id="weddings">
+  <div class="wed-inner">
+    <div class="wed-flower flower">
+      <span class="petal-el p1"></span><span class="petal-el p2"></span><span class="petal-el p3"></span><span class="petal-el p4"></span><span class="petal-el p5"></span><span class="core"></span>
+    </div>
+    <div class="wrap">
+      <div class="wed-card reveal">
+        <span class="eyebrow">Weddings &amp; events</span>
+        <h2>Flowers as beautiful<br>as <em>your day</em>.</h2>
+        <p>Whether it's an intimate ceremony or a room that needs filling with colour, we design florals that feel entirely your own.</p>
+        <div class="wed-steps">
+          <div><span class="s">First</span><p>Tell us your date, venue and vision.</p></div>
+          <div><span class="s">Then</span><p>We design a bespoke proposal to suit.</p></div>
+          <div><span class="s">The day</span><p>We deliver and set up. You just enjoy it.</p></div>
+        </div>
+        <a href="#visit" class="btn btn-light">Enquire about your day</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap reveal">
+    <div class="visit-flower flower">
+      <span class="petal-el p1"></span><span class="petal-el p2"></span><span class="petal-el p3"></span><span class="petal-el p4"></span><span class="petal-el p5"></span><span class="core"></span>
+    </div>
+    <span class="eyebrow">Come say hello</span>
+    <h2>Let's make<br>something <em>lovely</em>.</h2>
+    <p>Call, message, or pop into the shop. We'd genuinely love to help you choose.</p>
+    <p class="addr">317 Green Lanes · Palmers Green · N13 4JG</p>
+    <div class="visit-btns">
+      <a href="tel:00000000000" class="btn btn-primary">Call the shop</a>
+      <a href="#" class="btn btn-text" style="color:var(--clay)">Message on WhatsApp <span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo"><b>Daisy's</b>&nbsp;<i>Florist</i></span>
+        <p>An independent florist in the heart of Palmers Green, hand-tying flowers for every occasion since [year].</p>
+      </div>
+      <div class="foot-col"><h4>Explore</h4><a href="#offerings">Flowers</a><a href="#weddings">Weddings</a><a href="#occasions">Occasions</a></div>
+      <div class="foot-col"><h4>Visit</h4><p>317 Green Lanes</p><p>Palmers Green, N13 4JG</p><a href="tel:00000000000">[phone number]</a></div>
+      <div class="foot-col"><h4>Hours</h4><p>Mon–Sat · [hours]</p><p>Sunday · [hours]</p><a href="#">Instagram</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Daisy's Florist · Palmers Green, London</span>
+      <span>Designed by Safinity Design</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
